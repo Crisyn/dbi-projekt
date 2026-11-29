@@ -6,4 +6,5 @@ build/
 *.log
 coverage/
 k6/results/
+*.tsbuildinfo
 .DS_Store
