@@ -17,11 +17,11 @@ docker compose up -d postgres
 ```
 
 Connection details:
-- **Host**: `localhost:5432`
+- **Host**: `localhost:5433`
 - **Database**: `dbi_ecommerce`
 - **User**: `dbi`
 - **Password**: `dbi_secret`
-- **URL**: `postgresql://dbi:dbi_secret@localhost:5432/dbi_ecommerce`
+- **URL**: `postgresql://dbi:dbi_secret@localhost:5433/dbi_ecommerce`
 
 ---
 

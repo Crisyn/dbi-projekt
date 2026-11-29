@@ -1,0 +1,46 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: dbi-mongo
+    restart: unless-stopped
+    ports:
+      - "27018:27017"
+    volumes:
+      - dbi_mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  postgres:
+    image: postgres:17-alpine
+    container_name: dbi-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: dbi_ecommerce
+      POSTGRES_USER: dbi
+      POSTGRES_PASSWORD: dbi_secret
+    ports:
+      - "5433:5432"
+    volumes:
+      - dbi_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dbi -d dbi_ecommerce"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  k6:
+    image: grafana/k6:latest
+    profiles: ["benchmark"]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      BASE_URL: http://host.docker.internal:4000
+    volumes:
+      - ./k6:/scripts
+
+volumes:
+  dbi_mongo_data:
+  dbi_postgres_data:

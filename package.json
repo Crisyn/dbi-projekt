@@ -1,0 +1,20 @@
+{
+  "name": "dbi-projekt",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev --workspace=apps/backend",
+    "dev:frontend": "npm run dev --workspace=apps/frontend",
+    "build": "npm run build --workspace=packages/shared && npm run build --workspace=apps/backend && npm run build --workspace=apps/frontend",
+    "typecheck": "npm run typecheck --workspace=packages/shared && npm run typecheck --workspace=apps/backend && npm run typecheck --workspace=apps/frontend",
+    "test": "npm test --workspace=apps/backend",
+    "k6:step3": "docker compose --profile benchmark run --rm k6 run /scripts/step3-benchmark.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}
