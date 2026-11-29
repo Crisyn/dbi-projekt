@@ -49,7 +49,7 @@ export function setup() {
 
 export default function () {
   for (const target of TARGETS) {
-    group(`CRUD & Query Load :: ${target}`, () => {
+    group(`CRUD and Query Load - ${target}`, () => {
       const r1 = http.get(`${BASE_URL}/api/targets/${target}/orders?mode=all&limit=50`);
       if (check(r1, { 'find all 200': (r) => r.status === 200 })) {
         findAllDuration.add(r1.json('durationMs'), { target });
@@ -85,9 +85,11 @@ export default function () {
 }
 
 export function handleSummary(data) {
-  const summaryPath = __ENV.K6_SUMMARY_OUT || '/scripts/results/step3-summary.json';
-  return {
-    [summaryPath]: JSON.stringify(data, null, 2),
+  const out = {
     stdout: `\n=== DBI Step 3 K6 Benchmark Complete ===\nTargets: ${TARGETS.join(', ')}\nScales: ${SCALES.join(', ')}\nHTTP reqs: ${data.metrics.http_reqs.values.count}\nFailed rate: ${(data.metrics.http_req_failed.values.rate * 100).toFixed(2)}%\n`
   };
+  if (__ENV.K6_SUMMARY_OUT) {
+    out[__ENV.K6_SUMMARY_OUT] = JSON.stringify(data, null, 2);
+  }
+  return out;
 }
