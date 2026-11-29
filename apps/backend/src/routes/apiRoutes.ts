@@ -2,8 +2,8 @@ import type { FastifyInstance } from 'fastify';
 import { MongoServerError } from 'mongodb';
 import type { EmbeddedOrder, FindMode, OrderStatus, TargetId } from '@dbi/shared';
 import { ORDER_JSON_SCHEMA, buildViolationPayloads } from '../repositories/orderSchema.js';
-import { benchmarkService } from '../services/benchmarkService.js';
-import { relationalAdapter } from '../services/relationalAdapter.js';
+import type { BenchmarkService } from '../services/benchmarkService.js';
+import type { RelationalAdapter } from '../services/relationalAdapter.js';
 import { schemaValidationService } from '../services/schemaValidationService.js';
 import { getMongoTarget, isMongoTarget, mongoTargets } from '../services/targetRegistry.js';
 
@@ -19,7 +19,11 @@ function isValidTarget(target: string): target is TargetId {
   return ALL_TARGETS.includes(target as TargetId);
 }
 
-export async function registerApiRoutes(app: FastifyInstance): Promise<void> {
+export async function registerApiRoutes(
+  app: FastifyInstance,
+  relationalAdapter: RelationalAdapter,
+  benchmarkService: BenchmarkService
+): Promise<void> {
   app.get('/api/health', async () => {
     const statuses = await Promise.all([
       ...Object.values(mongoTargets).map((repo) => repo.getStatus()),

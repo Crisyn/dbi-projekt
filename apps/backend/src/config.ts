@@ -11,5 +11,5 @@ export const config = {
   mongodbDbName: process.env.MONGODB_DB_NAME ?? 'dbi_ecommerce',
   mongodbAtlasUri: (process.env.MONGODB_ATLAS_URI ?? '').trim(),
   mongodbAtlasDbName: process.env.MONGODB_ATLAS_DB_NAME ?? 'dbi_ecommerce',
-  relationalApiUrl: (process.env.RELATIONAL_API_URL ?? 'http://localhost:4001/api/relational').replace(/\/$/, '')
+  databaseUrl: process.env.DATABASE_URL ?? 'postgresql://dbi:dbi_secret@localhost:5433/dbi_ecommerce'
 };

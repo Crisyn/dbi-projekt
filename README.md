@@ -1,6 +1,6 @@
 # DBI Projekt — MongoDB vs. Relational DB Benchmark & CRUD Workbench
 
-Full-points implementation for the DBI database comparison project ([`DETAILS.md`](./DETAILS.md)): comparing a **Frontend-Optimized Embedded MongoDB** model, **Normalized Referencing MongoDB** (`$lookup`), **JSON Schema Validated MongoDB**, **MongoDB Atlas Cloud**, and a **Relational PostgreSQL DB** (see [`RELATIONAL_DB_PLAN.md`](./RELATIONAL_DB_PLAN.md) for the teammate handoff spec).
+Full-points implementation for the DBI database comparison project ([`DETAILS.md`](./DETAILS.md)): comparing a **Frontend-Optimized Embedded MongoDB** model, **Normalized Referencing MongoDB** (`$lookup`), **JSON Schema Validated MongoDB**, **MongoDB Atlas Cloud**, and **Relational PostgreSQL** within the shared `apps/backend` API (see [`RELATIONAL_DB_PLAN.md`](./RELATIONAL_DB_PLAN.md) for its schema and API contract).
 
 ---
 
@@ -16,6 +16,7 @@ Full-points implementation for the DBI database comparison project ([`DETAILS.md
   - 2 Updates (With Filter, Without Filter)
   - 1 Delete (With Filter)
   - Aggregation pipeline (`$match` -> `$unwind` -> `$group` -> `$sort`)
+- **Relational PostgreSQL Backend**: Six normalized tables with a `product_tags` many-to-many relation, shared deterministic seeding, CRUD, aggregation, index toggles, and Step 3 benchmarks in the same backend workspace as MongoDB.
 - **MongoDB Atlas Cloud Support**: Configure `MONGODB_ATLAS_URI` in `.env` to benchmark local Docker vs. Cloud.
 - **Interactive React + Vite Workbench**: Live JSON Document Explorer, functional CRUD buttons, Schema Validator Lab, Target/Index switcher, and Recharts runtime comparison graphs + CSV/JSON export.
 
@@ -23,9 +24,9 @@ Full-points implementation for the DBI database comparison project ([`DETAILS.md
 
 ## Quick Start
 
-### 1. Start MongoDB (and optional PostgreSQL for teammate)
+### 1. Start MongoDB and PostgreSQL
 ```bash
-docker compose up -d mongo
+docker compose up -d mongo postgres
 ```
 
 ### 2. Configure Environment
@@ -42,7 +43,7 @@ npm run build
 
 ### 4. Start Backend & Frontend
 ```bash
-# Terminal 1 (API on :4000)
+# Terminal 1 (MongoDB + PostgreSQL API on :4000)
 npm run dev:backend
 
 # Terminal 2 (UI on :5173)

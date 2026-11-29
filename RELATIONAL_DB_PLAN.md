@@ -4,7 +4,7 @@ This document contains everything needed to implement the **Relational Database*
 
 > **Division of Work**:
 > - **MongoDB + API + Frontend + K6 + Shared Seeder**: Implemented in this repo (`packages/shared`, `apps/backend`, `apps/frontend`, `k6/`).
-> - **Relational DB Service (your part)**: Implement a PostgreSQL persistence service (recommended: Node.js/TypeScript + Fastify + `pg` or Prisma, OR Spring Boot / ASP.NET Core) exposing the HTTP adapter contract on **`http://localhost:4001/api/relational`** (configurable via `RELATIONAL_API_URL` in `.env`).
+> - **Relational DB**: Implemented in the existing `apps/backend` workspace using PostgreSQL and `pg`; its routes share the backend server on **`http://localhost:4000/api/relational`**.
 
 ---
 
@@ -209,9 +209,9 @@ ORDER BY total_revenue_cents DESC;
 
 ---
 
-## 5. HTTP Adapter Contract (`http://localhost:4001/api/relational`)
+## 5. Backend Relational API (`http://localhost:4000/api/relational`)
 
-Our backend (`apps/backend`) calls these exact routes when `relational` is selected in the frontend or Step 3 benchmark runner. Implement them with JSON responses matching the TypeScript shapes in [`packages/shared/src/types.ts`](./packages/shared/src/types.ts):
+The Fastify backend (`apps/backend`) serves these routes directly alongside the shared `/api/targets/relational` and benchmark APIs. Responses match the TypeScript shapes in [`packages/shared/src/types.ts`](./packages/shared/src/types.ts):
 
 ### `GET /api/relational/health`
 ```json
@@ -296,10 +296,10 @@ Runs the category revenue `JOIN + GROUP BY` query and returns:
 
 ---
 
-## 6. Teammate Verification Checklist
+## 6. Verification Checklist
 
 1. Start PostgreSQL: `docker compose up -d postgres`.
-2. Run migrations / create the 6 tables (`customers`, `products`, `tags`, `product_tags`, `orders`, `order_items`).
-3. Verify `GET http://localhost:4001/api/relational/health` returns `200 OK`.
-4. Seed `1,000` records via `POST http://localhost:4001/api/relational/seed` and verify row counts across all 6 tables.
-5. Start the main backend (`apps/backend` on `:4000`) and frontend (`apps/frontend` on `:5173`), select **Mongo Embedded + Relational** in the Benchmark Dashboard, and run the sequential comparison!
+2. Start the backend with `npm run dev:backend`; it creates the 6 tables (`customers`, `products`, `tags`, `product_tags`, `orders`, `order_items`) as needed.
+3. Verify `GET http://localhost:4000/api/relational/health` returns `200 OK`.
+4. Seed `1,000` records via `POST http://localhost:4000/api/relational/seed` and verify row counts across all 6 tables.
+5. Start the frontend (`apps/frontend` on `:5173`), select **Mongo Embedded + Relational** in the Benchmark Dashboard, and run the sequential comparison!

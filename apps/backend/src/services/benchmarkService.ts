@@ -4,7 +4,7 @@ import type {
   TargetId,
   TargetStep3Result
 } from '@dbi/shared';
-import { relationalAdapter } from './relationalAdapter.js';
+import type { RelationalAdapter } from './relationalAdapter.js';
 import { getMongoTarget, isMongoTarget } from './targetRegistry.js';
 
 export interface BenchmarkRunRecord {
@@ -40,6 +40,8 @@ function emptyStep3Result(target: TargetId, indexEnabled: boolean, error: string
 export class BenchmarkService {
   private readonly history: BenchmarkRunRecord[] = [];
 
+  constructor(private readonly relationalAdapter: RelationalAdapter) {}
+
   getHistory(): BenchmarkRunRecord[] {
     return this.history;
   }
@@ -54,7 +56,7 @@ export class BenchmarkService {
     indexEnabled: boolean
   ): Promise<TargetStep3Result> {
     if (!isMongoTarget(target)) {
-      return relationalAdapter.runStep3(scales, indexEnabled);
+      return this.relationalAdapter.runStep3(scales, indexEnabled);
     }
 
     const repo = getMongoTarget(target);
@@ -184,7 +186,7 @@ export class BenchmarkService {
     const results: AggregationBenchmarkResult[] = [];
     for (const target of targets) {
       if (!isMongoTarget(target)) {
-        results.push(await relationalAdapter.runAggregation());
+        results.push(await this.relationalAdapter.runAggregation());
         continue;
       }
 
@@ -261,5 +263,3 @@ export class BenchmarkService {
     return lines.join('\n');
   }
 }
-
-export const benchmarkService = new BenchmarkService();

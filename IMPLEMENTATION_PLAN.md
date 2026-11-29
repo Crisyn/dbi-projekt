@@ -13,7 +13,7 @@ This document maps every requirement in [DETAILS.md](./DETAILS.md) to our concre
 | **Step 1** | Select/define a relational reference project with scalable seed integration (`10` to `100,000`), >= 3 tables, ideally an `m:n` relationship | E-Commerce domain with 6 relational tables (`customers`, `products`, `tags`, `product_tags` m:n, `orders`, `order_items`) and deterministic Mulberry32 seed generator (`10`–`100,000+`). Spec in [`RELATIONAL_DB_PLAN.md`](./RELATIONAL_DB_PLAN.md). | Team Prerequisite |
 | **Step 2a** | Frontend-optimized **Embedded** JSON model | `orders_embedded` collection: embeds customer snapshot + order line items + embedded product & tag arrays so any order view loads in 1 single query without joins. | **1.0 pt** |
 | **Step 2b** | Runnable MongoDB API implementation executing Step 3 | TypeScript + Fastify + native `mongodb` driver (`apps/backend`) supporting full CRUD, bulk seeding, and timing instrumentation. | **1.0 pt** |
-| **Step 3** | CRUD & scaling benchmarks (`100`, `1,000`, `100,000` writes; 4 Finds; 2 Updates; 1 Delete) + sequential comparison vs Relational DB + **K6** | Automated `BenchmarkService` + sequential multi-target runner (`Mongo` -> `Relational HTTP Adapter`) + **K6** scripts (`k6/step3-benchmark.js`) for extra points. | **2.0 pts (+ K6 bonus)** |
+| **Step 3** | CRUD & scaling benchmarks (`100`, `1,000`, `100,000` writes; 4 Finds; 2 Updates; 1 Delete) + sequential comparison vs Relational DB + **K6** | Automated `BenchmarkService` + sequential multi-target runner using the backend's PostgreSQL adapter + **K6** scripts (`k6/step3-benchmark.js`) for extra points. | **2.0 pts (+ K6 bonus)** |
 | **Abgabe** | On-time submission + Exam Q&A | Clean Git history, reproducible Docker setup, CSV/JSON benchmark exports, and `EXAM_PREP.md` trade-off guide. | **2.0 pts** |
 
 ### Optional Section ("Erweiterte Kompetenzen" — up to 5.25+ bonus points)
@@ -39,11 +39,11 @@ dbi-projekt/
 ├── IMPLEMENTATION_PLAN.md         # This full-points master plan
 ├── RELATIONAL_DB_PLAN.md          # Complete handoff guide for Relational DB teammate
 ├── EXAM_PREP.md                   # Oral exam defense notes & trade-off comparison
-├── docker-compose.yml             # MongoDB 7, PostgreSQL 17 (for teammate), K6 runner
+├── docker-compose.yml             # MongoDB 7, PostgreSQL 17, K6 runner
 ├── packages/
 │   └── shared/                    # Shared TypeScript contracts & deterministic PRNG seeder
 ├── apps/
-│   ├── backend/                   # Fastify + native mongodb driver + benchmark orchestrator
+│   ├── backend/                   # Fastify + MongoDB/PostgreSQL persistence + benchmark orchestrator
 │   └── frontend/                  # React + Vite interactive CRUD & benchmark dashboard
 └── k6/                            # K6 load & Step 3 benchmark scripts
 ```
