@@ -1,6 +1,6 @@
 # DBI Projekt — MongoDB vs. Relational DB Benchmark & CRUD Workbench
 
-Full-points implementation for the DBI database comparison project ([`DETAILS.md`](./DETAILS.md)): comparing a **Frontend-Optimized Embedded MongoDB** model, **Normalized Referencing MongoDB** (`$lookup`), **JSON Schema Validated MongoDB**, **MongoDB Atlas Cloud**, and **Relational PostgreSQL** within the shared `apps/backend` API (see [`RELATIONAL_DB_PLAN.md`](./RELATIONAL_DB_PLAN.md) for its schema and API contract).
+DBI database comparison project comparing a **Frontend-Optimized Embedded MongoDB** model, **Normalized Referencing MongoDB** (`$lookup`), **JSON Schema Validated MongoDB**, **MongoDB Atlas Cloud**, and **Relational PostgreSQL** within the shared `apps/backend` API (see [`RELATIONAL_DB_PLAN.md`](./RELATIONAL_DB_PLAN.md) for its schema and API contract).
 
 ---
 
